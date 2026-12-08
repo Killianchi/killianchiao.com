@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Killian Chiao for YouTube Ads Agentic Buyflows</title>
+    <meta name="description" content="How the work of Killian Chiao maps to the Product Manager II, YouTube Ads Agentic Buyflows role in Z&uuml;rich: the agent tooling he built and the ads he bought.">
+    <meta name="author" content="Killian Chiao">
+    <!-- Unlisted on purpose: not in the nav, sitemap.xml, llms.txt or robots.txt. -->
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="canonical" href="https://killianchiao.com/google.html">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Killian Chiao">
+    <meta property="og:title" content="Killian Chiao for YouTube Ads Agentic Buyflows">
+    <meta property="og:description" content="What the role asks for, set against what I have built and shipped.">
+    <meta property="og:url" content="https://killianchiao.com/google.html">
+    <meta property="og:image" content="https://killianchiao.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Killian Chiao for YouTube Ads Agentic Buyflows">
+    <meta name="twitter:description" content="What the role asks for, set against what I have built and shipped.">
+    <meta name="twitter:image" content="https://killianchiao.com/og-image.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+    /* ============================================================
+       google.html: role-fit page for YouTube Ads Agentic Buyflows.
+       Page-specific styles only. Tokens and shared components
+       (nav, hero badge, buttons, light band, amber card, press
+       strip, footer) come from styles.css.
+       ============================================================ */
+    :root {
+        --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --fit-dim: #948d87; /* small secondary text on the dark canvas, 6:1 */
+    }
+
+    .fit a:focus-visible { outline: 2px solid var(--amber-300); outline-offset: 3px; border-radius: .375rem; }
+    .fit [id] { scroll-margin-top: 1.5rem; }
+    .fit h1, .fit h2, .fit h3 { text-wrap: balance; }
+    .fit-br-lg { display: none; }
+    .fit-a { color: var(--amber-100); text-decoration: underline; text-decoration-color: rgba(253,230,138,0.35); text-underline-offset: 3px; }
+    .fit-a:hover { color: var(--amber-300); }
+    .fit-ext { display: inline-block; width: .8em; height: .8em; margin-left: .35em; vertical-align: -.05em; flex: none; }
+    .fit-meta { font-size: .8125rem; color: var(--fit-dim); }
+    .fit-h2 {
+        font-family: var(--font-heading); font-weight: 600;
+        font-size: 2.25rem; line-height: 1.15; letter-spacing: -.05em; color: var(--head);
+        max-width: 16em;
+    }
+
+    /* ---------- Hero: headline + the real agent session ---------- */
+    .fit-hero { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .fit-hero-grid { display: grid; gap: 3rem; align-items: end; }
+    .fit-title {
+        margin-top: 1.75rem;
+        font-family: var(--font-heading); font-weight: 600;
+        font-size: clamp(2.5rem, 10.4vw, 5.25rem);
+        line-height: .92; letter-spacing: -.045em; color: var(--head);
+    }
+    .fit-title .line2 { display: block; padding-left: clamp(1.25rem, 4.5vw, 3rem); color: var(--stone-400); }
+    .fit-lede {
+        margin-top: 2.25rem; max-width: 36rem;
+        border-left: 1px solid rgba(253,230,138,0.40); padding-left: 1.5rem;
+        font-size: 1rem; line-height: 1.75; color: var(--stone-300);
+    }
+    .fit-session {
+        border-radius: 2rem; border: 1px solid var(--hairline);
+        background: linear-gradient(to bottom, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+        padding: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.60);
+    }
+    .fit-session-head { display: flex; justify-content: space-between; gap: 1rem; font-size: .8125rem; color: var(--fit-dim); }
+    .fit-session-ask {
+        margin-top: 1rem;
+        font-family: var(--font-heading); font-weight: 500;
+        font-size: 1.25rem; line-height: 1.3; letter-spacing: -.03em; color: var(--head);
+    }
+    .fit-log { margin-top: 1.25rem; border-top: 1px solid var(--hairline); font-family: var(--font-mono); font-size: .75rem; line-height: 1.5; }
+    .fit-log li {
+        display: grid; grid-template-columns: 2.9rem 5.2rem 1fr; gap: .75rem;
+        padding: .6rem 0; border-bottom: 1px solid var(--hairline); color: var(--stone-400);
+    }
+    .fit-log .t { color: var(--fit-dim); }
+    .fit-log .fn { color: var(--stone-200); }
+    .fit-log .handoff .fn, .fit-log .handoff .arg { color: var(--amber-200); }
+    .fit-log .last .arg { color: var(--head); }
+    .fit-session-foot { margin-top: 1rem; font-size: .8125rem; line-height: 1.6; color: var(--stone-400); }
+    @keyframes fit-log-in { from { opacity: 0; transform: translateY(.35rem); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+        .fit-log li { opacity: 0; animation: fit-log-in .45s ease-out forwards; animation-delay: calc(.6s + var(--i) * .4s); }
+    }
+
+    /* ---------- At a glance ---------- */
+    .fit-glance { border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); padding-top: 0; padding-bottom: 0; }
+    .fit-glance dl { display: grid; }
+    .fit-glance-cell { padding: 1.5rem 0; border-bottom: 1px solid var(--hairline); }
+    .fit-glance-cell:last-child { border-bottom: 0; }
+    .fit-glance-cell dt { font-size: .8125rem; color: var(--fit-dim); }
+    .fit-glance-cell dd { margin-top: .4rem; font-size: .9375rem; line-height: 1.6; color: var(--stone-200); }
+
+    /* ---------- The role, line by line (light band) ---------- */
+    .fit-light .fit-a { color: #0a0a0a; text-decoration-color: rgba(10,10,10,0.35); }
+    .fit-light .fit-a:hover { color: #0a0a0a; text-decoration-color: #0a0a0a; }
+    .fit-light .about-wash { width: 100%; background: linear-gradient(to bottom, rgba(253,230,138,0.40), transparent 20rem); }
+    .fit-note { margin-top: 1.5rem; max-width: 22rem; font-size: .875rem; line-height: 1.7; color: var(--n600); }
+    .fit-ledger { border-top: 1px solid rgba(10,10,10,0.85); }
+    .fit-ledger + .fit-ledger { margin-top: 3.5rem; }
+    .fit-ledger-head { display: none; }
+    .fit-ledger-head span { padding: .75rem 0; font-size: .8125rem; color: var(--n600); }
+    .fit-ledger-row { display: grid; gap: .5rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(10,10,10,0.12); }
+    .fit-ledger-row h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.03em; }
+    .fit-ledger-row p { font-size: .9375rem; line-height: 1.7; color: var(--n600); }
+    .fit-ledger-title { padding: 1rem 0; border-bottom: 1px solid rgba(10,10,10,0.12); font-size: .8125rem; color: var(--n600); }
+    .fit-ledger.compact .fit-ledger-row h3 { font-family: var(--font-body); font-size: .9375rem; line-height: 1.6; letter-spacing: 0; }
+
+    /* ---------- What I built ---------- */
+    .fit-feature {
+        margin-top: 3rem;
+        border-radius: 2rem; border: 1px solid var(--hairline);
+        background: linear-gradient(to bottom right, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+        padding: 1.5rem;
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.40);
+    }
+    .fit-feature-grid { display: grid; gap: 2rem; align-items: start; }
+    .fit-feature h3 {
+        margin-top: .75rem;
+        font-family: var(--font-heading); font-weight: 600;
+        font-size: 1.875rem; line-height: 1.15; letter-spacing: -.045em; color: var(--head);
+    }
+    .fit-feature-copy p { margin-top: 1rem; max-width: 34rem; font-size: .9375rem; line-height: 1.75; color: var(--stone-400); }
+    .fit-points { margin-top: 1rem; display: grid; gap: .75rem; max-width: 34rem; }
+    .fit-points li { position: relative; padding-left: 1.5rem; font-size: .9375rem; line-height: 1.65; color: var(--stone-300); }
+    .fit-points li::before { content: ""; position: absolute; left: 0; top: .78em; width: .625rem; height: 1px; background: var(--amber-200); }
+    .fit-feature-copy .fit-status { margin-top: 1.5rem; color: var(--stone-200); }
+    .fit-actions { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .625rem; }
+    .fit-chip {
+        display: inline-flex; align-items: center;
+        border-radius: 9999px; border: 1px solid var(--hairline-15); background: var(--surface-03);
+        padding: .5rem 1rem; font-size: .8125rem; font-weight: 600; color: var(--text);
+    }
+    .fit-chip:hover { border-color: rgba(253,230,138,0.5); background: rgba(253,230,138,0.10); }
+    .fit-shot { border-radius: 1.5rem; overflow: hidden; background: var(--text); }
+    .fit-shot .frame { aspect-ratio: 4 / 3; overflow: hidden; }
+    .fit-shot img {
+        display: block; width: 100%; height: 100%; object-fit: cover;
+        transform: scale(1.35); transform-origin: 50% 85%;
+        mix-blend-mode: multiply;
+    }
+    .fit-shot figcaption { padding: .75rem 1.25rem 1rem; border-top: 1px solid rgba(10,10,10,0.08); font-size: .8125rem; color: var(--n600); }
+
+    .fit-tools { margin-top: 2rem; border-radius: 1.5rem; border: 1px solid var(--hairline); overflow: hidden; }
+    .fit-tools-head {
+        display: flex; justify-content: space-between; gap: 1rem;
+        padding: 1rem 1.25rem; border-bottom: 1px solid var(--hairline);
+        background: var(--bg); font-size: .8125rem; color: var(--stone-400);
+    }
+    .fit-tools-head strong { color: var(--stone-200); font-weight: 500; }
+    .fit-tools-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--hairline); }
+    .fit-tools-list li { background: var(--bg); padding: .8rem 1.25rem; }
+    .fit-tools-list code { font-family: var(--font-mono); font-size: .8125rem; color: var(--amber-100); }
+    .fit-tools-list span { display: none; font-size: .8125rem; line-height: 1.5; color: var(--stone-400); }
+    .fit-tools-rule {
+        padding: 1rem 1.25rem; border-top: 1px solid var(--hairline);
+        background: #14120b; font-size: .8125rem; line-height: 1.6; color: var(--amber-100);
+    }
+
+    .fit-rows { margin-top: 3.5rem; border-top: 1px solid var(--hairline); }
+    .fit-row { display: grid; gap: 1.25rem; padding: 2rem 0; border-bottom: 1px solid var(--hairline); }
+    .fit-row h3 {
+        margin-top: .5rem;
+        font-family: var(--font-heading); font-weight: 600;
+        font-size: 1.5rem; line-height: 1.2; letter-spacing: -.04em; color: var(--head);
+    }
+    .fit-row-body p { max-width: 40rem; font-size: .9375rem; line-height: 1.75; color: var(--stone-400); }
+    .fit-row-body p + p { margin-top: 1rem; }
+    .fit-row-body .fit-why { border-left: 1px solid rgba(253,230,138,0.40); padding-left: 1rem; color: var(--stone-200); }
+
+    /* ---------- What buying ads taught me ---------- */
+    .fit-ads { border-top: 1px solid var(--hairline); }
+    .fit-ads-grid { display: grid; gap: 2rem; align-items: stretch; }
+    .fit-ads .awards-card h2 { font-family: var(--font-heading); font-weight: 600; font-size: 2.25rem; line-height: 1.15; letter-spacing: -.05em; }
+    .fit-ads-close {
+        margin-top: 2.5rem;
+        font-family: var(--font-heading); font-weight: 500;
+        font-size: 1.25rem; line-height: 1.35; letter-spacing: -.03em; color: #0a0a0a;
+    }
+    .fit-lessons {
+        display: grid; gap: 1px; align-content: stretch;
+        background: var(--hairline); border: 1px solid var(--hairline);
+        border-radius: 2rem; overflow: hidden;
+    }
+    .fit-lessons li { background: var(--bg); padding: 1.75rem 1.5rem; }
+    .fit-lessons h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.375rem; line-height: 1.2; letter-spacing: -.035em; color: var(--head); }
+    .fit-lessons p { margin-top: .75rem; max-width: 36rem; font-size: .9375rem; line-height: 1.7; color: var(--stone-400); }
+
+    /* ---------- After hours (light band) ---------- */
+    .fit-also .card h3 { margin-top: 0; }
+    .fit-entry { margin-top: 1.5rem; }
+    .fit-entry .name { font-size: 1rem; font-weight: 600; }
+    .fit-entry .role { font-weight: 400; color: var(--n600); }
+    .fit-entry p { margin-top: .35rem; }
+    .fit-also .card-dark .fit-entry .role { color: var(--fit-dim); }
+    .fit-also .card-dark .fit-a { color: var(--amber-100); text-decoration-color: rgba(253,230,138,0.35); }
+    .fit-also .card-dark .fit-a:hover { color: var(--amber-300); }
+    .fit-also .card .fit-all { margin-top: 1.5rem; }
+
+    /* ---------- Recognition ---------- */
+    .fit-rec h2 { font-size: .875rem; font-weight: 500; color: var(--stone-200); }
+    .fit-rec-tiles { grid-template-columns: repeat(2, 1fr); border-radius: 1.5rem; }
+    .fit-rec-tiles > a {
+        background: var(--bg); padding: 1.5rem 1rem; min-height: 7.5rem;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .875rem;
+        text-align: center; transition: background-color .3s;
+    }
+    .fit-rec-tiles > a:hover { background: rgba(255,255,255,0.06); }
+    .fit-rec-tiles > a:last-child { grid-column: 1 / -1; }
+    .fit-rec-tiles .mark { display: flex; align-items: center; gap: .5rem; min-height: 1.5rem; }
+    .fit-rec-tiles img { height: 1.375rem; width: auto; max-width: 100%; object-fit: contain; opacity: .85; mix-blend-mode: screen; }
+    .fit-rec-tiles .word { font-family: var(--font-heading); font-weight: 600; font-size: 1.1rem; letter-spacing: -.025em; color: var(--stone-200); white-space: nowrap; }
+    .fit-rec-tiles .cap { font-size: .75rem; line-height: 1.4; color: var(--stone-400); }
+
+    /* ---------- Close ---------- */
+    .fit-close p { margin-top: 1.25rem; max-width: 34rem; font-size: 1rem; line-height: 1.75; color: var(--stone-400); }
+
+    /* ---------- Breakpoints ---------- */
+    @media (min-width: 640px) {
+        .fit-h2 { font-size: 2.6rem; }
+        .fit-hero { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+        .fit-lede { font-size: 1.0625rem; }
+        .fit-glance dl { grid-template-columns: repeat(2, 1fr); column-gap: 2.5rem; }
+        .fit-glance-cell:nth-last-child(-n+2) { border-bottom: 0; }
+        .fit-feature { padding: 2rem; }
+        .fit-tools-list li { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; align-items: baseline; }
+        .fit-tools-list span { display: block; }
+        .fit-ads .awards-card h2 { font-size: 2.6rem; }
+    }
+    @media (min-width: 768px) {
+        .fit-ledger-head { display: grid; border-bottom: 1px solid rgba(10,10,10,0.12); }
+        .fit-ledger-head, .fit-ledger-row { grid-template-columns: 5fr 7fr; column-gap: 2.5rem; }
+        .fit-ledger-row { padding: 1.5rem 0; }
+        .fit-rec-tiles { grid-template-columns: repeat(5, 1fr); }
+        .fit-rec-tiles > a:last-child { grid-column: auto; }
+    }
+    @media (min-width: 1024px) {
+        .fit-br-lg { display: inline; }
+        .fit-light { overflow: clip; }
+        .fit-light .about-wash { width: 33.33%; background: linear-gradient(to bottom, rgba(253,230,138,0.50), transparent 60%); }
+        .fit-sticky { position: sticky; top: 2.5rem; align-self: start; }
+        .fit-h2 { font-size: 3.75rem; line-height: 1.08; }
+        .fit-hero { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+        .fit-hero-grid { grid-template-columns: 7fr 5fr; gap: 4rem; }
+        .fit-glance dl { grid-template-columns: repeat(4, 1fr); }
+        .fit-glance-cell { padding: 2rem 0; border-bottom: 0; }
+        .fit-feature { padding: 2.5rem; }
+        .fit-feature-grid { grid-template-columns: 6fr 5fr; gap: 3.5rem; }
+        .fit-tools-list { grid-template-columns: repeat(3, 1fr); }
+        .fit-tools-list li { grid-template-columns: 1fr; gap: .2rem; padding: 1rem 1.25rem; }
+        .fit-row { grid-template-columns: 4fr 8fr; gap: 3rem; padding: 2.5rem 0; }
+        .fit-ads-grid { grid-template-columns: 5fr 7fr; gap: 3rem; }
+        .fit-lessons li { padding: 2rem; }
+    }
+    </style>
+</head>
+<body class="fit">
+    <nav class="site-nav">
+        <div class="nav-id">
+            <a href="index.html" class="monogram" aria-label="Killian Chiao — home">KC</a>
+            <span class="nav-wordmark">Killian Chiao</span>
+        </div>
+        <div class="nav-pills">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="career.html">Career</a>
+            <a href="awards.html">Awards</a>
+        </div>
+    </nav>
+
+    <main>
+    <!-- Hero -->
+    <header class="section hero fit-hero">
+        <div class="glow" style="top:-4rem; left:50%; margin-left:-12rem; width:24rem; height:24rem; background:rgba(252,211,77,0.10);"></div>
+        <div class="glow" style="bottom:-4rem; right:-4rem; width:20rem; height:20rem; background:rgba(120,113,108,0.10);"></div>
+        <div class="inner fit-hero-grid">
+            <div>
+                <span class="hero-badge"><span class="dot"></span>For YouTube Ads, Z&uuml;rich</span>
+                <h1 class="fit-title">Bought the ads.<span class="line2">Built the agents.</span></h1>
+                <p class="fit-lede">I&rsquo;m applying to be Product Manager II on YouTube Ads Agentic Buyflows. At my own startup I planned and bought the ads myself. Since then I&rsquo;ve built the interfaces that let AI agents do real work inside real products. This page sets that work against what the role asks for.</p>
+                <div class="hero-ctas">
+                    <a href="#role" class="btn btn-primary">See how I match the role</a>
+                    <a href="#built" class="btn btn-secondary">See what I built</a>
+                </div>
+            </div>
+            <aside class="fit-session" aria-label="A real agent session on my phone">
+                <div class="fit-session-head"><span>boootie session</span><span>6 Dec 2026</span></div>
+                <p class="fit-session-ask">I asked an agent to find the Google role about agentic ads, on my phone.</p>
+                <ol class="fit-log">
+                    <li style="--i:0"><span class="t">09:12</span><span class="fn">spotlight</span><span class="arg">App Store</span></li>
+                    <li style="--i:1"><span class="t">09:13</span><span class="fn">tap</span><span class="arg">Download, a jobs app</span></li>
+                    <li style="--i:2"><span class="t">09:14</span><span class="fn">tap</span><span class="arg">Open</span></li>
+                    <li style="--i:3" class="handoff"><span class="t">09:17</span><span class="fn">handoff</span><span class="arg">I sign in myself</span></li>
+                    <li style="--i:4"><span class="t">09:17</span><span class="fn">tap</span><span class="arg">Jobs</span></li>
+                    <li style="--i:5"><span class="t">09:18</span><span class="fn">type_text</span><span class="arg">Google Ads Agentic Integrations</span></li>
+                    <li style="--i:6" class="last"><span class="t">09:18</span><span class="fn">tap</span><span class="arg">Product Manager II, YouTube Ads Agentic Buyflows</span></li>
+                </ol>
+                <p class="fit-session-foot">A real session, condensed. An AI agent (Claude, over MCP) drove my iPhone through boootie, the plug I built, and stopped where it should: at my password. That is how this application started.</p>
+            </aside>
+        </div>
+    </header>
+
+    <!-- At a glance -->
+    <section class="section fit-glance" aria-label="At a glance">
+        <dl class="inner">
+            <div class="fit-glance-cell">
+                <dt>The role</dt>
+                <dd>Product Manager II, YouTube Ads Agentic Buyflows. Google, Z&uuml;rich. <a class="fit-a" href="https://www.google.com/about/careers/applications/jobs/results/118460461828973254-product-manager-ii/" target="_blank" rel="noopener">Read the posting</a></dd>
+            </div>
+            <div class="fit-glance-cell">
+                <dt>Today</dt>
+                <dd>Senior Product Manager, App at Art Basel, where I lead the AI features. I live in Z&uuml;rich.</dd>
+            </div>
+            <div class="fit-glance-cell">
+                <dt>Before</dt>
+                <dd>Co-founded Zario and grew it to about a million users in 187 countries. Acquired in 2025.</dd>
+            </div>
+            <div class="fit-glance-cell">
+                <dt>On ads</dt>
+                <dd>Bought Zario&rsquo;s ads myself, at about USD 8 per customer. Google Ads Apps certified.</dd>
+            </div>
+        </dl>
+    </section>
+
+    <!-- The role, line by line -->
+    <section class="section about fit-light" id="role">
+        <div class="about-wash"></div>
+        <div class="inner about-grid">
+            <div class="fit-sticky">
+                <h2>The role,<br class="fit-br-lg"> line by line</h2>
+                <p class="fit-note">On the left, what the <a class="fit-a" href="https://www.google.com/about/careers/applications/jobs/results/118460461828973254-product-manager-ii/" target="_blank" rel="noopener">posting</a> asks for, in my words. On the right, where I&rsquo;ve already done it.</p>
+            </div>
+            <div>
+                <div class="fit-ledger">
+                    <div class="fit-ledger-head"><span>The role asks for</span><span>What I&rsquo;ve done</span></div>
+                    <div class="fit-ledger-row">
+                        <h3>New agentic experiences for advertisers buying on YouTube</h3>
+                        <p><a class="fit-a" href="#boootie">boootie</a> lets an AI agent see and operate any app on an iPhone. I decided what the agent can do, what needs a human yes, and how a person stops it. At Art Basel I built the MCP server that opens the platform&rsquo;s content to agents.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>Conversational campaign management: creating, optimising, reporting, troubleshooting</h3>
+                        <p>I did all four by hand as Zario&rsquo;s advertiser, on Meta, Google App campaigns, X and in-app networks, so I know where each one hurts. Today I lead the Art Basel Companion, an AI guide that plans your fair from a plain-language prompt.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>The next wave of automation and guidance</h3>
+                        <p>Zario was guidance at scale: an AI coach that paused or blocked distracting apps at the right moment, used by about a million people. Habit patterns I designed lifted engagement by 72%. What I took from it: people accept automation they can see and overrule.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>Aligning teams and executives from conception to launch</h3>
+                        <p>At Art Basel I align design, engineering and operations around one mobile roadmap, and made the app compliant and available in China. At Zario I hired and co-led 13+ people across marketing, engineering and design in three time zones. Earlier I ran 50+ leadership programmes for Fortune 500 executive teams at WDHB.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>Growth with small and mid-sized advertisers</h3>
+                        <p>I was one: a startup spending up to about 8k a month, buying and tuning every campaign myself. At Studio Hue I worked the other side, selling and producing video and animation for brands such as Coca-Cola and IKEA.</p>
+                    </div>
+                </div>
+
+                <div class="fit-ledger compact">
+                    <p class="fit-ledger-title">And the listed qualifications</p>
+                    <div class="fit-ledger-row">
+                        <h3>Bachelor&rsquo;s degree</h3>
+                        <p>B.Sc. in Business, EHL Hospitality Business School.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>Five years in product management or a related technical role</h3>
+                        <p>Led product at Zario from 2022 to 2025 and at Art Basel since, after product and programme roles at Studio Hue and WDHB from 2017.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>Two years taking technical products from conception to launch</h3>
+                        <p>Zario, from first concept to about a million users and an acquisition. boootie, from idea to working prototype in about two months.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>Building with AI</h3>
+                        <p>boootie, the Art Basel MCP server, Data Detective and BonMot, all below.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>Digital advertising experience</h3>
+                        <p>Bought ads on Meta, Google App campaigns, X and ad networks. Google Ads Apps certified in 2023.</p>
+                    </div>
+                    <div class="fit-ledger-row">
+                        <h3>Many projects in parallel</h3>
+                        <p>At Zario I ran product, growth, paid acquisition and fundraising at once.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What I built -->
+    <section class="section" id="built">
+        <div class="inner">
+            <h2 class="fit-h2">What I built that sits closest to this job</h2>
+
+            <article class="fit-feature" id="boootie">
+                <div class="fit-feature-grid">
+                    <div class="fit-feature-copy">
+                        <p class="fit-meta">Hardware, iPhone app and MCP server, 2026</p>
+                        <h3>boootie gives any AI agent hands</h3>
+                        <p>A small USB-C plug with a companion app. Together they let an AI agent see an iPhone&rsquo;s screen and tap, type and scroll in any app, the way a person would. You choose the model. boootie is the hands.</p>
+                        <p>Agents reach it through MCP, the open standard for giving AI models tools. Designing that interface was the product work:</p>
+                        <ul class="fit-points">
+                            <li>Eleven tools, named the way a person would describe the action.</li>
+                            <li>One rule, written into the server and repeated on tap, type and key press: ask the human before anything irreversible, such as sending, paying, deleting or calling.</li>
+                            <li>A log of everything the agent did, and a Stop button it has to obey.</li>
+                            <li>Bring your own model, so the choice of AI stays with the user.</li>
+                        </ul>
+                        <p class="fit-status">Working prototype. Pre-orders are open.</p>
+                        <div class="fit-actions">
+                            <a class="fit-chip" href="https://boootie.com" target="_blank" rel="noopener">boootie.com<svg class="fit-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M19 5H8M19 5V16"/></svg></a>
+                            <a class="fit-chip" href="https://github.com/Killianchi/Boootie" target="_blank" rel="noopener">Site repo on GitHub<svg class="fit-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M19 5H8M19 5V16"/></svg></a>
+                        </div>
+                    </div>
+                    <figure class="fit-shot">
+                        <div class="frame"><img src="assets/images/boootie-phone.webp" alt="boootie plugged into the bottom of a phone while a reply is typed into a chat" width="1200" height="900" loading="lazy" decoding="async" /></div>
+                        <figcaption>Product render: boootie typing a reply.</figcaption>
+                    </figure>
+                </div>
+
+                <div class="fit-tools">
+                    <div class="fit-tools-head"><strong>The tool surface</strong><span>11 tools</span></div>
+                    <ul class="fit-tools-list">
+                        <li><code>screenshot</code><span>See the screen</span></li>
+                        <li><code>tap</code><span>Tap a point</span></li>
+                        <li><code>long_press</code><span>Press and hold</span></li>
+                        <li><code>swipe</code><span>Drag, or swipe back</span></li>
+                        <li><code>scroll</code><span>Scroll in any direction</span></li>
+                        <li><code>type_text</code><span>Type into the focused field</span></li>
+                        <li><code>press_key</code><span>Enter, backspace, escape and arrows</span></li>
+                        <li><code>spotlight</code><span>Open an app by name</span></li>
+                        <li><code>home</code><span>Go to the home screen</span></li>
+                        <li><code>app_switcher</code><span>Switch between open apps</span></li>
+                        <li><code>device_status</code><span>Check the phone is connected</span></li>
+                        <li class="filler" aria-hidden="true"></li>
+                    </ul>
+                    <p class="fit-tools-rule">On tap, type and key press: before anything irreversible, ask the user first.</p>
+                </div>
+            </article>
+
+            <div class="fit-rows">
+                <article class="fit-row">
+                    <div>
+                        <p class="fit-meta">Art Basel, since 2025</p>
+                        <h3>An agent interface for a whole platform</h3>
+                    </div>
+                    <div class="fit-row-body">
+                        <p>I lead the <a class="fit-a" href="https://www.artbasel.com/artbaselapp" target="_blank" rel="noopener">Art Basel app</a>, including the Companion, an AI guide that builds your fair schedule from a prompt, and Lens, which recognises an artwork through the camera. Closest to this role: I built an MCP server that connects AI agents to the content across the Art Basel platform, and a structured database of primary-market art prices.</p>
+                        <p class="fit-why">The same shape of problem as ads: a deep commercial system that people would rather ask than navigate.</p>
+                    </div>
+                </article>
+                <article class="fit-row">
+                    <div>
+                        <p class="fit-meta">Zario, 2025</p>
+                        <h3>Data Detective: your Google data, read by an LLM</h3>
+                    </div>
+                    <div class="fit-row-body">
+                        <p>Under the EU&rsquo;s Digital Markets Act, people can connect their own Google data to another service. Data Detective let them ask an LLM what that data says about them: the age, gender and income bracket Google infers, the same signals advertisers target. <a class="fit-a" href="https://tech.eu/2025/04/15/a-co-founder-swiped-on-grindr-in-a-client-meeting-now-he-s-sharing-his-entire-google-history/" target="_blank" rel="noopener">tech.eu covered it</a> as the first AI tool to do this. Built with Fabric, which I now advise. At Zario I also built GDPR-compliant AI that analysed more than 2.1 billion Google queries to predict compulsive use.</p>
+                        <p class="fit-why">I&rsquo;ve looked at ad targeting data from the user&rsquo;s side.</p>
+                    </div>
+                </article>
+                <article class="fit-row">
+                    <div>
+                        <p class="fit-meta">Rapidata hackathon, second place, 2026</p>
+                        <h3>Democrapid and InsiderPolls: two products built on ad inventory</h3>
+                    </div>
+                    <div class="fit-row-body">
+                        <p>Rapidata reaches people inside mobile apps, where they answer a quick question instead of watching an ad. Democrapid, built with a teammate, uses that crowd to settle prediction-market bets: each question goes out to real people and the verdict streams back live. It placed second. The credits I won then powered <a class="fit-a" href="https://insiderpolls.com/" target="_blank" rel="noopener">InsiderPolls</a>, on-demand election polling for prediction-market traders. Its largest dataset has 25,006 individual respondents.</p>
+                        <p class="fit-why">I&rsquo;ve used ad inventory as raw material, not only as a channel.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- What buying ads taught me -->
+    <section class="section fit-ads" id="ads">
+        <div class="glow" style="top:-3rem; right:-3rem; width:18rem; height:18rem; background:rgba(253,230,138,0.10);"></div>
+        <div class="inner fit-ads-grid">
+            <div class="awards-card">
+                <div>
+                    <h2>What buying ads taught me</h2>
+                    <p class="sub">From 2022 to 2025 I planned and bought Zario&rsquo;s paid acquisition myself: Meta, Google App campaigns, X, in-app networks and DSPs, measured in AppsFlyer. Customer acquisition cost came to about USD 8.</p>
+                </div>
+                <p class="fit-ads-close">So the agent I want to build for YouTube advertisers chases real outcomes, notices when the market shifts, and can always say why it did what it did.</p>
+            </div>
+            <ul class="fit-lessons">
+                <li>
+                    <h3>Cheap clicks are not customers</h3>
+                    <p>The cheapest clicks I ever bought came from a bargain display network. The installs came from somewhere else.</p>
+                </li>
+                <li>
+                    <h3>Markets move faster than dashboards</h3>
+                    <p>When advertisers left Twitter after the late-2022 takeover, there was suddenly room. I moved budget in, up to about 8k a month, and that is where our installs came from.</p>
+                </li>
+                <li>
+                    <h3>Automation has to explain itself</h3>
+                    <p>Google App campaigns did the bidding and targeting for me, but I could rarely see why budget moved where it did. Working out which campaign really drove an install was never clean either.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- After hours -->
+    <section class="section about fit-light fit-also">
+        <div class="about-wash"></div>
+        <div class="inner about-grid">
+            <div>
+                <h2>After hours</h2>
+            </div>
+            <div class="about-cards">
+                <div class="card">
+                    <h3>Investing and advising</h3>
+                    <div class="fit-entry">
+                        <p class="name"><a class="fit-a" href="https://onfabric.io/" target="_blank" rel="noopener">Fabric</a> <span class="role">advisor</span></p>
+                        <p>A personal data layer for consumer AI: your searches, stories and prompts in one place, so you can sign in to AI products as yourself. The team behind Data Detective&rsquo;s Google connection.</p>
+                    </div>
+                    <div class="fit-entry">
+                        <p class="name"><a class="fit-a" href="https://kitro.ch/" target="_blank" rel="noopener">KITRO</a> <span class="role">investor</span></p>
+                        <p>AI that tracks and reduces food waste in professional kitchens.</p>
+                    </div>
+                </div>
+                <div class="card card-dark">
+                    <h3>More on GitHub</h3>
+                    <div class="fit-entry">
+                        <p class="name"><a class="fit-a" href="https://github.com/Killianchi/BonMot" target="_blank" rel="noopener">BonMot</a></p>
+                        <p>An iPhone keyboard that reads a screenshot of the conversation and drafts your reply with an LLM.</p>
+                    </div>
+                    <div class="fit-entry">
+                        <p class="name"><a class="fit-a" href="https://github.com/Killianchi/nippon_car_arbitrage" target="_blank" rel="noopener">nippon-margin</a></p>
+                        <p>A pipeline that checks Japanese car exporters against Swiss classifieds every morning, works out the true landed cost and ranks the best imports.</p>
+                    </div>
+                    <p class="fit-all"><a class="fit-a" href="https://github.com/Killianchi" target="_blank" rel="noopener">All repositories</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recognition -->
+    <section class="section press fit-rec">
+        <div class="inner press-grid">
+            <div class="press-copy">
+                <h2>Recognition</h2>
+                <p class="sub">Earlier press uses my full name, Killian Fjellbakk Chiao.</p>
+            </div>
+            <div class="hairline-grid fit-rec-tiles">
+                <a href="https://forbes.swiss/30-under-30-2022" target="_blank" rel="noopener">
+                    <span class="mark"><img src="assets/images/logos/forbes.png" alt="Forbes" width="243" height="90" loading="lazy" decoding="async" /></span>
+                    <span class="cap">30 Under 30 Switzerland, 2022</span>
+                </a>
+                <a href="https://www.eu-startups.com/2023/04/introducing-zario-the-winner-of-the-eu-startups-summit-2023-pitch-competition/" target="_blank" rel="noopener">
+                    <span class="mark"><img src="assets/images/logos/eustartups.png" alt="EU-Startups" width="301" height="90" loading="lazy" decoding="async" /></span>
+                    <span class="cap">Summit 2023 pitch competition, winner</span>
+                </a>
+                <a href="https://blog.google/products-and-platforms/platforms/google-play/google-plays-best-apps-and-games-of-2022/" target="_blank" rel="noopener">
+                    <span class="mark"><span class="word">Google Play</span></span>
+                    <span class="cap">Best Apps for Good 2022, honourable mention</span>
+                </a>
+                <a href="https://www.producthunt.com/products/zario" target="_blank" rel="noopener">
+                    <span class="mark"><img src="assets/images/logos/producthunt.svg" alt="" width="24" height="24" loading="lazy" decoding="async" /><span class="word">Product Hunt</span></span>
+                    <span class="cap">#1 Product of the Day</span>
+                </a>
+                <a href="https://tech.eu/2025/04/15/a-co-founder-swiped-on-grindr-in-a-client-meeting-now-he-s-sharing-his-entire-google-history/" target="_blank" rel="noopener">
+                    <span class="mark"><img src="assets/images/logos/techeu.png" alt="Tech.eu" width="121" height="90" loading="lazy" decoding="async" /></span>
+                    <span class="cap">Data Detective feature, 2025</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Close -->
+    <section class="section fit-close">
+        <div class="glow" style="bottom:-5rem; left:-3rem; width:20rem; height:20rem; background:rgba(252,211,77,0.08);"></div>
+        <div class="inner">
+            <h2 class="fit-h2">I&rsquo;d rather show you</h2>
+            <p>I can walk through any of this, or plug boootie into a phone and let an agent run the demo.</p>
+            <div class="hero-ctas">
+                <a href="https://www.linkedin.com/in/killianchi" class="btn btn-primary" target="_blank" rel="noopener">Message me on LinkedIn</a>
+                <a href="https://github.com/Killianchi" class="btn btn-secondary" target="_blank" rel="noopener">See my GitHub</a>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-id">
+                <div class="nav-id">
+                    <a href="index.html" class="monogram" aria-label="Killian Chiao — home">KC</a>
+                    <span style="font-size:.875rem; font-weight:500;">Killian Chiao</span>
+                </div>
+                <p>Creating product and experiences of mind for organizations, markets and people who value long-term memory over instant noise.</p>
+            </div>
+            <div class="footer-col">
+                <p class="head">Explore</p>
+                <nav>
+                    <a href="about.html">About</a>
+                    <a href="career.html">Career</a>
+                    <a href="business.html">Business</a>
+                </nav>
+            </div>
+            <div class="footer-col">
+                <p class="head">More</p>
+                <nav>
+                    <a href="awards.html">Press &amp; awards</a>
+                    <a href="bucketlist.html">Bucket List</a>
+                    <a href="links.html">Links</a>
+                    <a href="#">Give Feedback</a>
+                </nav>
+                <div class="footer-social">
+                        <a href="https://www.instagram.com/killianchi/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20,7c4.2,0,4.7,0,6.3,0.1c1.5,0.1,2.3,0.3,3,0.5C30,8,30.5,8.3,31.1,8.9c0.5,0.5,0.9,1.1,1.2,1.8c0.2,0.5,0.5,1.4,0.5,3C33,15.3,33,15.8,33,20s0,4.7-0.1,6.3c-0.1,1.5-0.3,2.3-0.5,3c-0.3,0.7-0.6,1.2-1.2,1.8c-0.5,0.5-1.1,0.9-1.8,1.2c-0.5,0.2-1.4,0.5-3,0.5C24.7,33,24.2,33,20,33s-4.7,0-6.3-0.1c-1.5-0.1-2.3-0.3-3-0.5C10,32,9.5,31.7,8.9,31.1C8.4,30.6,8,30,7.7,29.3c-0.2-0.5-0.5-1.4-0.5-3C7,24.7,7,24.2,7,20s0-4.7,0.1-6.3c0.1-1.5,0.3-2.3,0.5-3C8,10,8.3,9.5,8.9,8.9C9.4,8.4,10,8,10.7,7.7c0.5-0.2,1.4-0.5,3-0.5C15.3,7.1,15.8,7,20,7z M20,4.3c-4.3,0-4.8,0-6.5,0.1c-1.6,0-2.8,0.3-3.8,0.7C8.7,5.5,7.8,6,6.9,6.9C6,7.8,5.5,8.7,5.1,9.7c-0.4,1-0.6,2.1-0.7,3.8c-0.1,1.7-0.1,2.2-0.1,6.5s0,4.8,0.1,6.5c0,1.6,0.3,2.8,0.7,3.8c0.4,1,0.9,1.9,1.8,2.8c0.9,0.9,1.7,1.4,2.8,1.8c1,0.4,2.1,0.6,3.8,0.7c1.6,0.1,2.2,0.1,6.5,0.1s4.8,0,6.5-0.1c1.6-0.1,2.9-0.3,3.8-0.7c1-0.4,1.9-0.9,2.8-1.8c0.9-0.9,1.4-1.7,1.8-2.8c0.4-1,0.6-2.1,0.7-3.8c0.1-1.6,0.1-2.2,0.1-6.5s0-4.8-0.1-6.5c-0.1-1.6-0.3-2.9-0.7-3.8c-0.4-1-0.9-1.9-1.8-2.8c-0.9-0.9-1.7-1.4-2.8-1.8c-1-0.4-2.1-0.6-3.8-0.7C24.8,4.3,24.3,4.3,20,4.3L20,4.3L20,4.3z"/><path d="M20,11.9c-4.5,0-8.1,3.7-8.1,8.1s3.7,8.1,8.1,8.1s8.1-3.7,8.1-8.1S24.5,11.9,20,11.9z M20,25.2c-2.9,0-5.2-2.3-5.2-5.2s2.3-5.2,5.2-5.2s5.2,2.3,5.2,5.2S22.9,25.2,20,25.2z"/><path d="M30.6,11.6c0,1-0.8,1.9-1.9,1.9c-1,0-1.9-0.8-1.9-1.9s0.8-1.9,1.9-1.9C29.8,9.7,30.6,10.5,30.6,11.6z"/></svg></a>
+                        <a href="https://www.linkedin.com/in/killianchi" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12.1,13.8v19.1H5.7V13.8C5.7,13.8,12.1,13.8,12.1,13.8z M12.5,7.9c0,0.9-0.3,1.7-1,2.4c-0.7,0.6-1.5,0.9-2.6,0.9h0c-1.1,0-1.9-0.3-2.5-0.9c-0.6-0.6-1-1.4-1-2.4c0-1,0.3-1.7,1-2.4S7.9,4.6,9,4.6s1.9,0.3,2.6,0.9S12.5,6.9,12.5,7.9z M35,22v11h-6.4V22.7c0-1.4-0.3-2.4-0.8-3.2c-0.5-0.8-1.3-1.1-2.4-1.1c-0.8,0-1.5,0.2-2,0.7c-0.5,0.4-1,1-1.2,1.7c-0.1,0.4-0.2,0.9-0.2,1.6v10.7h-6.4c0-5.1,0-9.3,0-12.5s0-5.1,0-5.7l0-0.9H22v2.8h0c0.3-0.4,0.5-0.8,0.8-1.1c0.3-0.3,0.6-0.6,1.1-1c0.5-0.4,1-0.6,1.7-0.8c0.7-0.2,1.4-0.3,2.2-0.3c2.2,0,4,0.7,5.3,2.2C34.4,17,35,19.1,35,22L35,22z"/></svg></a>
+                        <a href="https://github.com/Killianchi" aria-label="GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M36,20.3c0,3.5-1,6.6-3.1,9.4c-2,2.8-4.7,4.7-7.9,5.8c-0.4,0.1-0.6,0-0.8-0.1c-0.2-0.2-0.3-0.4-0.3-0.6v-4.4c0-1.3-0.4-2.3-1.1-3c0.8-0.1,1.5-0.2,2.1-0.4c0.6-0.2,1.3-0.4,2-0.8c0.7-0.4,1.2-0.8,1.7-1.4c0.5-0.5,0.8-1.3,1.1-2.2s0.4-2,0.4-3.1c0-1.7-0.5-3.1-1.6-4.3c0.5-1.3,0.5-2.7-0.2-4.2c-0.4-0.1-1,0-1.7,0.2c-0.7,0.3-1.4,0.6-1.9,0.9L24,12.5c-1.3-0.4-2.6-0.5-4-0.5s-2.7,0.2-4,0.5c-0.2-0.2-0.5-0.3-0.9-0.6c-0.4-0.2-0.9-0.5-1.7-0.8c-0.8-0.3-1.4-0.4-1.8-0.3c-0.6,1.6-0.7,3-0.1,4.2c-1.1,1.2-1.6,2.6-1.6,4.3c0,1.2,0.1,2.2,0.4,3.1s0.6,1.6,1.1,2.2s1,1,1.7,1.4c0.7,0.4,1.3,0.6,2,0.8c0.6,0.2,1.3,0.3,2.1,0.4c-0.6,0.5-0.9,1.2-1,2.1c-0.3,0.1-0.6,0.2-0.9,0.3c-0.3,0.1-0.7,0.1-1.2,0.1c-0.5,0-0.9-0.1-1.4-0.4c-0.5-0.3-0.8-0.7-1.2-1.3c-0.3-0.4-0.6-0.8-1-1.1c-0.4-0.3-0.8-0.4-1-0.5L9,26.5c-0.3,0-0.5,0-0.6,0.1c-0.1,0.1-0.1,0.1-0.1,0.2c0,0.1,0.1,0.2,0.2,0.3c0.1,0.1,0.2,0.2,0.3,0.2l0.1,0.1c0.3,0.1,0.6,0.4,0.9,0.8s0.5,0.7,0.7,1.1l0.2,0.5c0.2,0.5,0.5,1,0.9,1.3c0.4,0.3,0.9,0.5,1.4,0.6c0.5,0.1,1,0.1,1.4,0.1c0.5,0,0.9,0,1.2-0.1l0.5-0.1c0,0.5,0,1.1,0,1.9c0,0.7,0,1.1,0,1.1c0,0.2-0.1,0.5-0.3,0.6c-0.2,0.2-0.5,0.2-0.8,0.1c-3.2-1.1-5.8-3-7.9-5.8S4,23.8,4,20.3c0-2.9,0.7-5.6,2.1-8S9.5,7.8,12,6.4s5.1-2.1,8-2.1s5.6,0.7,8,2.1s4.4,3.4,5.8,5.8S36,17.4,36,20.3L36,20.3z"/></svg></a>
+                        <a href="https://huggingface.co/Killianchi" aria-label="Hugging Face" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M39.4,29.5c0.1,0.4,0.2,1.3-0.4,2.1c0.4,0.7,0.5,1.5,0.2,2.2c-0.5,1-1.6,1.8-3.8,2.7c-1.4,0.5-2.6,0.9-2.6,0.9c-1.6,0.4-3.2,0.7-4.8,0.7c-2.3,0-4.1-0.7-5.2-1.9c-0.9,0.2-1.9,0.3-2.9,0.3c-0.9,0-1.8-0.1-2.7-0.2c-1.1,1.3-2.8,1.9-5.2,1.9c-1.6,0-3.3-0.3-4.8-0.7c0,0-1.3-0.4-2.6-0.9c-2.2-0.9-3.3-1.7-3.8-2.7c-0.3-0.7-0.3-1.6,0.2-2.2c-0.6-0.9-0.5-1.7-0.4-2.1C0.7,29,1,28.5,1.4,28.2c-0.6-1-0.5-2.3,0.4-3.1c0.4-0.5,1.1-0.7,1.7-0.7c0,0,0,0,0,0C3,22.7,2.7,21,2.7,19.2c0-9.6,7.7-17.3,17.2-17.3c9.5,0,17.2,7.7,17.2,17.3c0,1.8-0.3,3.5-0.8,5.2c0.1,0,0.2,0,0.2,0c0.7,0,1.3,0.3,1.7,0.7c0.8,0.8,0.9,2.1,0.4,3.1C39,28.5,39.3,29,39.4,29.5z M19.9,3.6c-8.5,0-15.4,6.9-15.4,15.5c0,1.3,0.1,2.5,0.4,3.6c0.4-0.5,1.1-0.8,1.8-0.8c0.6,0,1.2,0.2,1.8,0.6c0.4,0.3,0.8,0.7,1.3,1.3c0.5-0.7,1.2-1.1,2-1.1c1.5,0,2.4,1.3,2.8,2.5c0.2,0.4,1,2.2,2.2,3.5c1.9,1.9,2.3,3.8,1.4,5.9c0.6,0.1,1.1,0.1,1.7,0.1c0.6,0,1.3,0,1.9-0.1c-0.9-2.1-0.4-4,1.4-5.9c1.2-1.2,2.1-3.1,2.2-3.5c0.3-1.2,1.3-2.5,2.8-2.5c0.8,0,1.6,0.4,2,1.1c0.4-0.6,0.9-1,1.3-1.3c0.5-0.4,1.1-0.6,1.8-0.6c0.6,0,1.2,0.2,1.6,0.7c0.2-1.1,0.4-2.3,0.4-3.4C35.3,10.6,28.4,3.6,19.9,3.6z M26.3,16c-0.6,0.3-0.8-0.9-1.4-1.1c-0.5-0.2-1.4,0.7-1.6,0.1c-0.6-1.1-0.2-2.4,0.9-3c1.1-0.6,2.4-0.2,3,0.9C27.7,14.1,27.3,15.4,26.3,16z M25.5,19.7c0,2-1.4,5.9-5.8,5.9c-4.4,0-5.8-3.9-5.8-5.9c0-2,2.6,1.1,5.8,1.1c1.5,0,2.9-0.7,3.9-1.2C24.8,19,25.5,18.7,25.5,19.7z M16.1,15.1c-0.3,0.5-1.1-0.3-1.6-0.1c-0.6,0.2-0.8,1.4-1.4,1.1c-1.1-0.6-1.5-1.9-0.9-3c0.6-1.1,1.9-1.5,3-0.9C16.3,12.6,16.7,14,16.1,15.1z"/></svg></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">2026 &copy; all rights reserved by Killian Chiao</div>
+    </footer>
+</body>
+</html>

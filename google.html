@@ -115,9 +115,18 @@
     .fit-ledger-head span { padding: .75rem 0; font-size: .8125rem; color: var(--n600); }
     .fit-ledger-row { display: grid; gap: .5rem; padding: 1.25rem 0; border-bottom: 1px solid rgba(10,10,10,0.12); }
     .fit-ledger-row h3 { font-family: var(--font-heading); font-weight: 600; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.03em; }
-    .fit-ledger-row p { font-size: .9375rem; line-height: 1.7; color: var(--n600); }
+    .fit-ledger-row p { font-size: .9375rem; line-height: 1.7; color: var(--n600); text-wrap: pretty; }
     .fit-ledger-title { padding: 1rem 0; border-bottom: 1px solid rgba(10,10,10,0.12); font-size: .8125rem; color: var(--n600); }
     .fit-ledger.compact .fit-ledger-row h3 { font-family: var(--font-body); font-size: .9375rem; line-height: 1.6; letter-spacing: 0; }
+    /* Phones stack each row and hide the column header, so each part carries its own label */
+    @media (max-width: 767.98px) {
+        .fit-ledger:not(.compact) .fit-ledger-row { gap: 1rem; padding: 1.5rem 0; }
+        .fit-ledger:not(.compact) .fit-ledger-row p { color: var(--n700); }
+        .fit-ledger:not(.compact) .fit-ledger-row h3::before,
+        .fit-ledger:not(.compact) .fit-ledger-row p::before { display: block; margin-bottom: .3rem; font-family: var(--font-body); font-size: .8125rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--n600); }
+        .fit-ledger:not(.compact) .fit-ledger-row h3::before { content: "The role asks for"; }
+        .fit-ledger:not(.compact) .fit-ledger-row p::before { content: "What I\2019ve done"; }
+    }
 
     /* ---------- What I built ---------- */
     .fit-feature {
@@ -149,7 +158,6 @@
     .fit-shot .frame { aspect-ratio: 4 / 3; overflow: hidden; }
     .fit-shot img {
         display: block; width: 100%; height: 100%; object-fit: cover;
-        transform: scale(1.35); transform-origin: 50% 85%;
         mix-blend-mode: multiply;
     }
     .fit-shot figcaption { padding: .75rem 1.25rem 1rem; border-top: 1px solid rgba(10,10,10,0.08); font-size: .8125rem; color: var(--n600); }
@@ -341,22 +349,22 @@
         <div class="inner about-grid">
             <div class="fit-sticky">
                 <h2>The role,<br class="fit-br-lg"> line by line</h2>
-                <p class="fit-note">On the left, what the <a class="fit-a" href="https://www.google.com/about/careers/applications/jobs/results/118460461828973254-product-manager-ii/" target="_blank" rel="noopener">posting</a> asks for, in my words. On the right, where I&rsquo;ve already done it.</p>
+                <p class="fit-note">Each line pairs what the <a class="fit-a" href="https://www.google.com/about/careers/applications/jobs/results/118460461828973254-product-manager-ii/" target="_blank" rel="noopener">posting</a> asks for, in my words, with where I&rsquo;ve already done it.</p>
             </div>
             <div>
                 <div class="fit-ledger">
                     <div class="fit-ledger-head"><span>The role asks for</span><span>What I&rsquo;ve done</span></div>
                     <div class="fit-ledger-row">
                         <h3>New agentic experiences for advertisers buying on YouTube</h3>
-                        <p><a class="fit-a" href="#boootie">boootie</a> lets an AI agent see and operate any app on an iPhone. I decided what the agent can do, what needs a human yes, and how a person stops it. At Art Basel I built the MCP server that opens the platform&rsquo;s content to agents.</p>
+                        <p>Agentic products are what I build now. <a class="fit-a" href="#boootie">boootie</a> lets an AI agent see and operate any app on an iPhone: I decided what it can do, when it has to ask the person first, and how the person stops it. At Art Basel I built the MCP server that opens the platform&rsquo;s content to agents.</p>
                     </div>
                     <div class="fit-ledger-row">
                         <h3>Conversational campaign management: creating, optimising, reporting, troubleshooting</h3>
-                        <p>I did all four by hand as Zario&rsquo;s advertiser, on Meta, Google App campaigns, X and in-app networks, so I know where each one hurts. Today I lead the Art Basel Companion, an AI guide that plans your fair from a plain-language prompt.</p>
+                        <p>I did all four by hand as Zario&rsquo;s advertiser, on Meta, Google App campaigns, X and in-app networks, so I know where each one hurts. Today I lead the Art Basel Companion, a conversational AI guide that plans your fair from a plain-language prompt.</p>
                     </div>
                     <div class="fit-ledger-row">
                         <h3>The next wave of automation and guidance</h3>
-                        <p>Zario was guidance at scale: an AI coach that paused or blocked distracting apps at the right moment, used by about a million people. Habit patterns I designed lifted engagement by 72%. What I took from it: people accept automation they can see and overrule.</p>
+                        <p>Zario was both in one product. I built the first AI agent that could accept or decline your request to use your phone: you asked it for more time on a distracting app, and it said yes or no. It was made to help people whose screen time had become a problem. Habit patterns I designed for the app lifted engagement by 72%.</p>
                     </div>
                     <div class="fit-ledger-row">
                         <h3>Aligning teams and executives from conception to launch</h3>
@@ -372,7 +380,7 @@
                     <p class="fit-ledger-title">And the listed qualifications</p>
                     <div class="fit-ledger-row">
                         <h3>Bachelor&rsquo;s degree</h3>
-                        <p>B.Sc. in Business, EHL Hospitality Business School.</p>
+                        <p>B.Sc. in Business, EHL Hospitality Business School, with a semester curriculum at Stanford University and Lomonosov Moscow State University. Additional study through Y Combinator and Stanford Online.</p>
                     </div>
                     <div class="fit-ledger-row">
                         <h3>Five years in product management or a related technical role</h3>
@@ -424,8 +432,8 @@
                         </div>
                     </div>
                     <figure class="fit-shot">
-                        <div class="frame"><img src="assets/images/boootie-phone.webp" alt="boootie plugged into the bottom of a phone while a reply is typed into a chat" width="1200" height="900" loading="lazy" decoding="async" /></div>
-                        <figcaption>Product render: boootie typing a reply.</figcaption>
+                        <div class="frame"><img src="assets/images/boootie-plug.webp" alt="The boootie plug lined up with the USB-C port on the bottom of a phone" width="960" height="720" loading="lazy" decoding="async" /></div>
+                        <figcaption>Product render: boootie, about to plug into a phone.</figcaption>
                     </figure>
                 </div>
 
